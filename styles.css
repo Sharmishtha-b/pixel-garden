@@ -1,0 +1,443 @@
+/* Pixel Garden: refined cozy. A calm sage background, a slim wooden header, thin quiet
+   frames, aged-paper panels. The pixel font is for headings, labels and buttons; body
+   text uses a plain readable font. The canvas supplies the pixel art. */
+
+/* Self-hosted pixel font (Latin subset). See fonts/README.md for the license. */
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/PixelifySans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #33261c;
+  --ink-soft: #6f5d4d;
+  --paper: #f3ead6;
+  --paper-hi: #fbf5e6;
+  --paper-lo: #dccfae;
+  --wood: #8d6b4a;
+  --wood-hi: #a98763;
+  --wood-dark: #2f2218;
+  --leaf: #6f9a4e;
+  --leaf-hi: #8fb56a;
+  --leaf-lo: #486b30;
+  --amber: #c68f2a;
+  --orange: #c9692f;
+  --grey: #8a8478;
+  --danger: #a9473a;
+  --page: #a7b78e;
+  --bar: #4d3a2b;
+  --pixel: "Pixelify Sans", "Trebuchet MS", ui-rounded, system-ui, sans-serif;
+  --text: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.5 var(--text);
+  background-color: var(--page);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 2px, transparent 2px);
+  background-size: 20px 20px;
+  min-height: 100vh;
+}
+
+h1, h2, legend, label, .btn, .chip, .badge, .packet, .today, .tip, .toast { font-family: var(--pixel); }
+
+.app { max-width: 1480px; margin: 0 auto; padding: 16px; }
+
+/* ------------------------------------------------------------- shared frame look */
+.panel, .card, .banner, .demo-bar, dialog.modal {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(47, 34, 24, 0.45), 0 10px 22px rgba(35, 26, 18, 0.14);
+}
+
+/* ------------------------------------------------------------- header: a slim wooden bar */
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin-bottom: 16px; padding: 8px 14px;
+  background: var(--bar); border: 2px solid var(--ink); border-radius: 4px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 2px 0 rgba(47, 34, 24, 0.5), 0 10px 22px rgba(35, 26, 18, 0.16);
+}
+.brand { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.brand .thumb { margin: -6px 0; filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.4)); }
+.top h1 {
+  margin: 0; color: #f6ecd2; font-size: 1.45rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2;
+  text-shadow: 1px 2px 0 var(--wood-dark);
+}
+.today { margin: 0; color: #d9c9a4; font-size: 1.05rem; font-weight: 500; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.banner { background: #f6e3c0; margin-bottom: 16px; padding: 10px 14px; border-color: var(--orange); }
+.demo-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-bottom: 16px; padding: 7px 14px; font-size: 0.9rem; background: #e7efd6;
+}
+.demo-bar input[type="range"] { flex: 1 1 160px; min-width: 120px; accent-color: var(--leaf); }
+.demo-date { font-family: var(--pixel); font-weight: 600; min-width: 7em; }
+
+/* ------------------------------------------------------------- buttons */
+.btn {
+  font-size: 1rem; font-weight: 600; padding: 7px 14px; color: var(--ink); cursor: pointer;
+  background: var(--paper-hi); border: 2px solid var(--ink); border-radius: 3px;
+  box-shadow: 0 2px 0 var(--ink); display: inline-block; line-height: 1.3;
+}
+.btn:hover { background: #fffdf4; }
+.btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.btn.primary { background: var(--leaf-hi); color: #16230d; }
+.btn.primary:hover { background: #9bc176; }
+.btn.danger { background: #c4584a; color: #fff; }
+.btn.file { margin: 0; }
+:focus-visible { outline: 3px solid #2c6cb0; outline-offset: 2px; }
+
+/* ------------------------------------------------------------- stage: a thin framed picture */
+.stage-wrap { display: flex; justify-content: center; padding: 14px 10px 20px; }
+.stage {
+  position: relative; line-height: 0;
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--wood), 0 0 0 8px var(--ink), 0 14px 28px 6px rgba(35, 26, 18, 0.28);
+}
+.stage canvas { display: block; image-rendering: pixelated; touch-action: none; }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+
+.slot {
+  position: absolute; padding: 0; border: 0; background: transparent;
+  cursor: pointer; pointer-events: auto; border-radius: 2px;
+}
+.slot:hover, .slot:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 0; }
+
+/* Garden labels: small quiet signposts. */
+.chip {
+  position: absolute; left: 6%; right: 6%; bottom: 0; padding: 1px 4px;
+  font-size: max(11px, calc(var(--s, 3) * 4.6px)); font-weight: 500; line-height: 1.25; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink);
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 2px;
+}
+.chip::before {
+  content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.45em;
+  background: var(--leaf-hi); border: 1px solid var(--ink); vertical-align: -0.02em;
+}
+.chip.waiting::before { background: var(--amber); }
+.chip.behind::before { background: var(--orange); }
+.chip.drooping::before { background: var(--grey); }
+.chip.weedy::before { background: #93b24c; }
+
+.tip {
+  position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -140%);
+  background: var(--wood-dark); color: #f6ecd2; font-size: 13px; line-height: 1.3;
+  padding: 4px 9px; border-radius: 3px; white-space: nowrap; border: 1px solid var(--wood-hi);
+}
+
+/* ------------------------------------------------------------- layout: garden left, panel right */
+.layout { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 370px; }
+  .layout .panel { position: sticky; top: 16px; margin-top: 14px; }
+}
+
+/* ------------------------------------------------------------- panel */
+.panel { margin-top: 8px; padding: 18px 20px; }
+.panel h2 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.02em; }
+.meta { color: var(--ink-soft); margin: 0 0 6px; font-size: 0.95rem; }
+.note { color: var(--ink-soft); font-size: 0.9rem; margin: 6px 0; }
+.hint-strong { margin: 0; font-weight: 600; flex: 1 1 260px; font-size: 0.95rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.row.end { justify-content: flex-end; }
+.row.spread { justify-content: space-between; }
+.plot-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.plot-head h2 { margin: 0; }
+
+.thumb { display: block; image-rendering: pixelated; }
+.icon { flex: none; image-rendering: pixelated; }
+.stats { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-weight: 600; font-size: 0.92rem; }
+.stat { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+.cards {
+  list-style: none; margin: 0 0 16px; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;
+}
+.card {
+  width: 100%; height: 100%; text-align: left; font-family: var(--text); font-size: 1rem; color: inherit; cursor: pointer;
+  background: var(--paper-hi); border-left: 8px solid var(--leaf-hi);
+  padding: 10px 12px; display: flex; align-items: flex-start; gap: 12px; box-shadow: 0 2px 0 rgba(47, 34, 24, 0.35);
+}
+.card:hover { background: #fffdf4; transform: translateY(-1px); }
+.card.waiting { border-left-color: var(--amber); }
+.card.behind { border-left-color: var(--orange); }
+.card.drooping { border-left-color: var(--grey); }
+.card.weedy { border-left-color: #93b24c; }
+.card strong { font-family: var(--pixel); font-size: 1.1rem; font-weight: 600; }
+.card .hint { font-size: 0.88rem; color: var(--ink-soft); }
+.card-thumb {
+  flex: none; display: grid; place-items: end center; width: 58px; height: 62px; overflow: hidden;
+  background: linear-gradient(#c8dde8 0 55%, #8db36b 55%); border: 2px solid var(--ink); border-radius: 3px;
+}
+.card-body { display: grid; gap: 4px; min-width: 0; }
+
+.badge {
+  display: inline-block; justify-self: start; font-size: 0.8rem; font-weight: 600;
+  padding: 0 8px; border-radius: 2px; border: 2px solid var(--leaf); color: #1f4a14; background: #e1efd1;
+}
+.badge.waiting { border-color: var(--amber); color: #6b4505; background: #f8ebc8; }
+.badge.behind { border-color: var(--orange); color: #7a3a0a; background: #f8dfc8; }
+.badge.drooping { border-color: var(--grey); color: #4d463e; background: #e6dfd2; }
+.badge.weedy { border-color: #6b8f2a; color: #36500f; background: #e3efc9; }
+
+/* Seed packets: pick which flower the next seed grows into. */
+.packets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 4px; }
+.packet {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+  padding: 6px 2px 4px; font-size: 0.78rem; font-weight: 500; color: var(--ink); cursor: pointer;
+  background: var(--paper-hi); border: 2px solid var(--ink); border-radius: 3px; box-shadow: 0 2px 0 var(--ink);
+}
+.packet:hover { background: #fffdf4; }
+.packet.selected {
+  background: #e4eed6; border-color: var(--leaf-lo); transform: translateY(-2px);
+  box-shadow: 0 2px 0 var(--leaf-lo), 0 0 0 2px var(--leaf-hi);
+}
+
+/* The picker's tabs: flowers, shrubs, trees. */
+.kind-tabs { display: flex; gap: 6px; margin: 12px 0 0; }
+.kind-tab {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 5px 4px; font-size: 0.85rem; font-weight: 500; color: var(--ink); cursor: pointer;
+  background: var(--paper-lo); border: 2px solid var(--ink); border-bottom: 0; border-radius: 3px 3px 0 0;
+}
+.kind-tab.selected { background: var(--paper-hi); font-weight: 700; }
+.kind-tab.locked { color: var(--ink-soft); }
+.picker .packets { margin-top: 0; padding: 8px; background: var(--paper-hi); border: 2px solid var(--ink); border-radius: 0 0 3px 3px; }
+.packet:disabled { cursor: not-allowed; opacity: 0.55; box-shadow: none; }
+.packet:disabled .thumb { filter: grayscale(1) brightness(0.85); }
+
+/* ------------------------------------------------------------- dialogs */
+dialog.modal { padding: 0; color: var(--ink); width: min(500px, 92vw); max-height: 92vh; }
+dialog.modal::backdrop { background: rgba(43, 29, 22, 0.55); }
+.modal-body { padding: 22px; }
+.modal-body h2 { margin: 0 0 14px; font-size: 1.3rem; font-weight: 600; }
+.form { display: grid; gap: 10px; }
+.form label { font-weight: 500; }
+.form input[type="text"], .form select {
+  font: inherit; font-family: var(--text); padding: 8px 10px; color: var(--ink); width: 100%;
+  background: #fffdf3; border: 2px solid var(--ink); border-radius: 3px;
+}
+.form fieldset { border: 2px solid var(--paper-lo); border-radius: 4px; padding: 8px 12px 12px; margin: 0; }
+.form legend { font-weight: 600; padding: 0 6px; }
+.choice { display: flex; align-items: center; gap: 8px; font-family: var(--text); font-weight: 400; padding: 4px 0; }
+.choice input { accent-color: var(--leaf); }
+.choice select { width: auto; margin-left: 4px; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.swatch {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  gap: 4px; font-size: 0.82rem; font-weight: 400; cursor: pointer; text-align: center;
+}
+.swatch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.swatch .dot {
+  display: grid; place-items: end center; width: 58px; height: 60px; overflow: hidden;
+  background: linear-gradient(#c8dde8 0 55%, #8db36b 55%); border: 2px solid var(--ink); border-radius: 3px;
+}
+.swatch input:checked + .dot { outline: 3px solid var(--ink); outline-offset: 2px; }
+.swatch input:focus-visible + .dot { outline: 3px solid #2c6cb0; outline-offset: 2px; }
+
+/* ------------------------------------------------------------- toast */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); z-index: 20;
+  background: var(--wood-dark); color: #f6ecd2; padding: 9px 18px; max-width: 92vw;
+  border: 2px solid var(--wood-hi); border-radius: 4px; text-align: center; font-weight: 500;
+  box-shadow: 0 6px 16px rgba(35, 26, 18, 0.3);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media (max-width: 560px) {
+  .app { padding: 10px; }
+  .top h1 { font-size: 1.2rem; }
+  .actions { width: 100%; }
+}
+
+/* ------------------------------------------------------------- calendar */
+.cal-wrap { margin-top: 16px; padding-top: 12px; border-top: 2px dashed var(--paper-lo); }
+.cal-wrap h3 { margin: 0 0 6px; font-family: var(--pixel); font-size: 1.05rem; font-weight: 600; }
+.calendar { user-select: none; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cal-head strong { font-family: var(--pixel); font-weight: 600; }
+.cal-nav {
+  font: inherit; font-size: 1.1rem; line-height: 1; width: 28px; height: 26px; color: var(--ink);
+  background: var(--paper-hi); border: 2px solid var(--ink); border-radius: 3px; cursor: pointer;
+}
+.cal-nav:disabled { opacity: 0.35; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-dow { text-align: center; font-family: var(--pixel); font-size: 0.72rem; color: var(--ink-soft); }
+.cal-day {
+  position: relative; display: flex; align-items: center; justify-content: center; height: 30px; padding: 0;
+  font: 0.8rem var(--text); color: var(--ink); background: var(--paper-hi); border: 1px solid var(--paper-lo); border-radius: 3px;
+}
+button.cal-day { cursor: pointer; }
+button.cal-day:hover { border-color: var(--ink); }
+.cal-day.tended { background: #fffdf4; border-color: #b9a888; font-weight: 600; }
+.cal-day.tended::after {
+  content: ""; position: absolute; bottom: 3px; left: 50%; width: 8px; height: 4px; margin-left: -4px;
+  background: var(--dot, var(--leaf-hi)); border: 1px solid rgba(43, 29, 22, 0.6);
+}
+.cal-day.missed { background: #f1ddd5; color: #8a4436; }
+.cal-day.missed::after { content: "×"; position: absolute; top: 0; right: 3px; font-size: 0.7rem; }
+.cal-day.rain { background: #dcebf4; color: #3f6c8a; }
+.cal-day.off, .cal-day.open { background: transparent; color: #a89c8a; }
+.cal-day.waiting { border: 2px dashed var(--amber); }
+.cal-day.perfect { background: #cfe6b8; border-color: #8fb56a; font-weight: 700; }
+.cal-day.some { background: #eef3dc; }
+.cal-day.empty { background: transparent; border-color: transparent; color: #b9ad97; }
+.cal-day.today { outline: 2px solid var(--ink); outline-offset: -1px; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 0.8rem; color: var(--ink-soft); }
+.cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cal-key { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--paper-lo); border-radius: 2px; }
+.cal-key.tended { background: var(--leaf-hi); }
+.cal-key.missed { background: #f1ddd5; }
+.cal-key.rain { background: #dcebf4; }
+.cal-key.off { background: transparent; border-style: dashed; }
+.cal-key.perfect { background: #cfe6b8; }
+.cal-key.some { background: #eef3dc; }
+
+/* ------------------------------------------------------------- garden tools */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tools.active { display: block; padding: 10px 12px; background: var(--paper-hi); border: 2px solid var(--ink); border-radius: 4px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.decor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 10px; }
+.decor-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.decor-pick {
+  width: 100%; min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+  padding: 6px 2px 4px; font-family: var(--pixel); font-size: 0.78rem; color: var(--ink); cursor: pointer;
+  background: #fffdf4; border: 2px solid var(--ink); border-radius: 3px; box-shadow: 0 2px 0 var(--ink);
+}
+.decor-pick:disabled { cursor: default; box-shadow: none; }
+.decor-item.locked .decor-pick { opacity: 0.55; }
+.decor-item.locked .thumb { filter: grayscale(1); }
+.decor-item.selected .decor-pick { background: #e4eed6; border-color: var(--leaf-lo); }
+.decor-status { font-size: 0.72rem; color: var(--ink-soft); text-align: center; line-height: 1.2; }
+.link-btn { font: inherit; font-size: 0.8rem; color: var(--danger); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+@media (min-width: 1100px) {
+  .layout .panel { max-height: calc(100vh - 32px); overflow: auto; }
+}
+
+/* ------------------------------------------------------------- mood and note */
+.mood { margin-top: 14px; padding: 10px 12px; background: var(--paper-hi); border: 2px solid var(--paper-lo); border-radius: 4px; }
+.mood-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mood-btn {
+  font-family: var(--pixel); font-size: 0.82rem; padding: 4px 10px; color: var(--ink); cursor: pointer;
+  background: #fffdf4; border: 2px solid var(--ink); border-left: 8px solid var(--mood); border-radius: 3px;
+}
+.mood-btn.selected { background: var(--mood); font-weight: 700; box-shadow: 0 0 0 2px var(--ink); }
+.note-row { margin-top: 10px; flex-wrap: nowrap; }
+.note-input {
+  flex: 1; min-width: 0; font: inherit; padding: 7px 10px; color: var(--ink);
+  background: #fffdf3; border: 2px solid var(--ink); border-radius: 3px;
+}
+
+/* demo switches */
+.demo-pick { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.demo-pick select { font: inherit; padding: 2px 4px; border: 2px solid var(--ink); border-radius: 3px; background: #fffdf3; }
+
+.perfect-note {
+  margin: 0 0 12px; padding: 8px 12px; font-weight: 600;
+  background: #fbf1c9; border: 2px solid #d9a92a; border-radius: 4px;
+}
+
+/* ------------------------------------------------------------- watering, rare packets, full beds */
+.mood .row.spread { align-items: center; }
+.water-btn { border-color: #3f7fa8; background: #dcefff; box-shadow: 0 2px 0 #3f7fa8; }
+.watered { margin: 0; font-family: var(--pixel); color: #2f6f98; }
+.rare-packets { margin-top: 10px; padding: 8px 10px; background: #f6effc; border: 2px dashed #8a6ad0; border-radius: 4px; }
+.rare-packets .note { margin: 6px 0 0; }
+.rare-btn, .rare-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--pixel); font-size: 0.82rem;
+  padding: 4px 10px; color: var(--ink); background: #fffdf4; border: 2px solid var(--ink); border-radius: 3px;
+}
+.rare-btn { cursor: pointer; box-shadow: 0 2px 0 var(--ink); }
+.rare-btn.selected { background: var(--rare); font-weight: 700; transform: translateY(-1px); box-shadow: 0 0 0 2px var(--ink); }
+.rare-dot { width: 10px; height: 10px; background: var(--rare, var(--leaf)); border: 2px solid var(--ink); }
+.rare-chip.plain { border-color: var(--paper-lo); }
+.full-note { margin-top: 10px; padding: 8px 10px; background: #f8ebc8; border: 2px solid var(--amber); border-radius: 4px; }
+.full-note p { margin: 0 0 8px; }
+
+/* ------------------------------------------------------------- the pressed-flower album */
+dialog.modal.album { width: min(760px, 94vw); }
+.album h3 { margin: 16px 0 8px; font-family: var(--pixel); }
+.species-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
+.species {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; min-height: 70px;
+  padding: 4px 2px; font-size: 0.72rem; background: var(--paper-hi); border: 2px solid var(--paper-lo); border-radius: 3px;
+}
+.species.unfound canvas { filter: brightness(0) opacity(0.22); }
+.species.unfound { color: var(--ink-soft); }
+.species-name { font-family: var(--pixel); text-align: center; }
+.rare-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pressed-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.pressed {
+  display: flex; gap: 10px; padding: 10px; background: #fbf7ec;
+  border: 2px solid var(--paper-lo); border-radius: 3px; box-shadow: 2px 3px 0 rgba(43, 29, 22, 0.15);
+}
+.pressed.is-rare { border-color: #8a6ad0; }
+.pressed-thumb {
+  flex: none; display: flex; align-items: flex-end; justify-content: center; width: 64px; min-height: 64px; padding: 4px;
+  background: #efe4c8; border: 1px dashed #c8b48a;
+}
+/* Pressed: flattened, faded slightly, like a dried flower behind paper. */
+.pressed-thumb canvas { filter: saturate(0.8) sepia(0.18) contrast(0.95); transform: rotate(-4deg); }
+.pressed-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 0.85rem; }
+.pressed-body strong { font-family: var(--pixel); }
+.pressed-note { font-style: italic; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------- colour themes (Settings > Colours) */
+/* Each theme only recolours the page, header, panels and frame; the garden art is untouched. */
+:root[data-theme="cream"] {
+  --page: #efe2c8; --bar: #6b5440;
+  --paper: #fffaf0; --paper-hi: #ffffff; --paper-lo: #eadcc0;
+  --wood: #b08d68; --wood-hi: #c9a97f;
+}
+:root[data-theme="blossom"] {
+  --page: #e8bfcb; --bar: #6e3f52;
+  --paper: #fbeff0; --paper-hi: #fff8f6; --paper-lo: #ecccd3;
+  --ink: #3a2230; --ink-soft: #7a5666;
+  --wood: #a3687e; --wood-hi: #c48ca0;
+  --leaf: #c0597f; --leaf-hi: #eaa0bb; --leaf-lo: #8e3558;
+}
+:root[data-theme="dusk"] {
+  --page: #4a3a63; --bar: #271c3b;
+  --paper: #f1eaf4; --paper-hi: #fbf7fc; --paper-lo: #d6c8df;
+  --ink: #2a1f38; --ink-soft: #66587a;
+  --wood: #6c5590; --wood-hi: #9a84c0; --wood-dark: #1b1329;
+}
+:root[data-theme="midnight"] {
+  --page: #2f4a68; --bar: #18283b;
+  --paper: #e9eff3; --paper-hi: #f7fafc; --paper-lo: #c9d6df;
+  --ink: #1d2a36; --ink-soft: #566b7d;
+  --wood: #55708f; --wood-hi: #86a2c2; --wood-dark: #101c2a;
+}
+:root[data-theme="forest"] {
+  --page: #3d5c44; --bar: #1f3325;
+  --paper: #eef0dc; --paper-hi: #f9faee; --paper-lo: #cfd6b6;
+  --ink: #22301f; --ink-soft: #5b6a50;
+  --wood: #6f5a3e; --wood-hi: #9a8160; --wood-dark: #1c1710;
+}
+body, .top { transition: background-color 0.25s; }
+
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 6px; }
+.theme-btn {
+  display: flex; flex-direction: column; gap: 4px; align-items: stretch; padding: 5px; cursor: pointer;
+  font-family: var(--pixel); font-size: 0.82rem; color: var(--ink); background: var(--paper-hi);
+  border: 2px solid var(--paper-lo); border-radius: 3px;
+}
+.theme-btn[aria-checked="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--leaf-hi); font-weight: 700; }
+.theme-swatch { display: flex; height: 18px; border: 1px solid var(--ink); }
+.theme-swatch span { flex: 1; }
+.theme-name { text-align: center; }

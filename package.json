@@ -1,0 +1,11 @@
+{
+  "name": "pixel-garden",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A multi-habit tracker where every habit is a pixel garden.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}
